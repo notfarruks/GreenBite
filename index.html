@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Bite — Healthy Food Delivery in Baku</title>
+<meta name="description" content="Green Bite — fresh, calorie-counted healthy meals delivered in Baku. Happiness is a Bite Away. Order via Wolt, Bolt Food or WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;🌿&lt;/text&gt;&lt;/svg&gt;">
+<style>
+:root{
+  --cream:#F8F5ED;
+  --cream-2:#F1EDE1;
+  --ink:#1C2E1D;
+  --ink-soft:#4A5B4B;
+  --green:#2E7D32;
+  --green-deep:#1F5A23;
+  --leaf:#7CB342;
+  --line:rgba(28,46,29,.1);
+  --card:#FFFFFF;
+  --radius:20px;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Manrope",-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* ---------- Nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(248,245,237,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.02em;color:var(--green-deep)}
+.brand svg{width:30px;height:30px}
+.nav-links{display:flex;align-items:center;gap:34px;font-size:14px;font-weight:600;letter-spacing:.04em}
+.nav-links a{color:var(--ink-soft);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:100px;font-weight:700;font-size:14px;letter-spacing:.03em;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:none}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(46,125,50,.28)}
+.btn-green:hover{background:var(--green-deep);transform:translateY(-2px);box-shadow:0 10px 24px rgba(46,125,50,.34)}
+.btn-wolt{background:#00A5D8;color:#fff;box-shadow:0 6px 18px rgba(0,165,216,.3)}
+.btn-wolt:hover{background:#0087B8;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,165,216,.36)}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+.btn-sm{padding:10px 20px;font-size:13px}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.menu-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:170px 0 110px;overflow:hidden}
+.hero-leaf{position:absolute;right:-140px;top:40px;width:560px;opacity:.07;transform:rotate(14deg);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:26px}
+.eyebrow::before{content:"";width:34px;height:1.5px;background:var(--green)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,84px);line-height:1.04;letter-spacing:-.01em;max-width:12ch}
+h1 em{font-style:italic;color:var(--green)}
+.hero p{max-width:46ch;margin:28px 0 40px;font-size:18px;color:var(--ink-soft)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:44px;margin-top:70px;flex-wrap:wrap}
+.hero-meta div strong{display:block;font-family:var(--serif);font-size:26px;font-weight:600;color:var(--green-deep)}
+.hero-meta div span{font-size:13px;color:var(--ink-soft);letter-spacing:.04em}
+
+/* ---------- Sections ---------- */
+section{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-.01em}
+.sec-head p{max-width:44ch;color:var(--ink-soft)}
+
+/* Signature cards */
+.sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sig-card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.sig-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(28,46,29,.12)}
+.sig-card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--cream-2)}
+.sig-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sig-card:hover img{transform:scale(1.05)}
+.sig-body{padding:22px 24px 26px}
+.sig-body h3{font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:6px}
+.sig-body p{font-size:14px;color:var(--ink-soft)}
+.sig-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.price{font-weight:800;font-size:17px;color:var(--green-deep)}
+.kcal{font-size:12px;font-weight:700;color:var(--green);background:rgba(46,125,50,.09);padding:4px 12px;border-radius:100px}
+
+/* Values */
+.values{background:var(--ink);color:var(--cream);border-radius:32px}
+.values h2{color:#fff}
+.values .sec-head p{color:rgba(248,245,237,.7)}
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.val{padding-top:28px;border-top:1px solid rgba(248,245,237,.18)}
+.val .num{font-family:var(--serif);font-size:15px;color:var(--leaf);letter-spacing:.1em}
+.val h3{font-family:var(--serif);font-size:23px;font-weight:500;margin:14px 0 10px}
+.val p{font-size:14.5px;color:rgba(248,245,237,.72)}
+
+/* Order strip */
+.order-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.order-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,box-shadow .3s}
+.order-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(28,46,29,.1)}
+.order-card .ic{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;color:#fff;user-select:none;opacity:.45;transition:opacity .25s}
+.order-card:hover .ic{opacity:.85}
+.oc-wolt .ic{background:#00C2E8;font-family:var(--serif);font-style:italic;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.oc-bolt .ic{background:#34A56F;font-family:var(--sans);font-weight:800;font-size:13.5px;line-height:1.1;text-align:center;letter-spacing:-.01em}
+.oc-wa .ic{background:#25D366}
+.oc-wa .ic svg{width:32px;height:32px;fill:#fff}
+.order-card h3{font-family:var(--serif);font-size:22px;font-weight:600}
+.order-card p{font-size:14px;color:var(--ink-soft);flex:1}
+.order-card .link{font-weight:700;font-size:14px;color:var(--green);display:inline-flex;align-items:center;gap:6px}
+.order-card:hover .link{gap:10px}
+.order-card .link::after{content:"→";transition:transform .2s}
+
+/* Info / contact */
+.info-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.info-list{display:flex;flex-direction:column;gap:0}
+.info-row{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.info-row:first-child{padding-top:0}
+.row-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.row-ic svg{width:21px;height:21px;fill:#fff}
+.ri-pin,.ri-phone{background:var(--green)}
+.ri-wa{background:#25D366}
+.ri-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.info-row .rlbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:3px}
+.map-embed{margin-top:52px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 36px rgba(28,46,29,.08)}
+.map-embed iframe{display:block;width:100%;height:360px;border:0}
+/* Floating socials */
+.fab-stack{position:fixed;right:22px;bottom:22px;display:flex;flex-direction:column;gap:12px;z-index:60;align-items:flex-end}
+.fab{height:54px;min-width:54px;padding:0 13.5px;border-radius:100px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(28,46,29,.28);transition:transform .2s}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:27px;height:27px;fill:#fff;flex-shrink:0}
+.fab .fab-lbl{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;color:#fff;font-weight:700;font-size:14.5px;transition:max-width .3s ease,opacity .25s ease,margin .3s ease}
+.fab:hover .fab-lbl{max-width:120px;opacity:1;margin-left:9px}
+.fab-wa{background:#25D366}
+.fab-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.info-row .val-t{font-size:15.5px}
+.info-row .val-t a{color:var(--green-deep);font-weight:600;border-bottom:1px solid rgba(46,125,50,.3)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours .closed td:last-child{color:#B4552D}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:13.5px;color:var(--ink-soft)}
+.foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot-in .brand{font-size:18px}
+.foot-links{display:flex;gap:24px;font-weight:600}
+.foot-links a:hover{color:var(--green)}
+
+/* ---------- Menu page ---------- */
+.page{display:none}
+.page.on{display:block}
+.menu-hero{padding:150px 0 40px}
+.menu-hero h1{font-size:clamp(38px,5.5vw,62px)}
+.menu-hero p{color:var(--ink-soft);margin-top:16px;max-width:52ch}
+.tabs{position:sticky;top:72px;z-index:40;background:rgba(248,245,237,.9);backdrop-filter:blur(12px);padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:44px}
+.tabs-in{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;max-width:1160px;margin:0 auto;padding:0 24px}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:9px 20px;border-radius:100px;border:1.5px solid var(--line);background:transparent;font-family:var(--sans);font-size:13.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:.2s;letter-spacing:.02em}
+.tab:hover{border-color:var(--green);color:var(--green)}
+.tab.on{background:var(--green);border-color:var(--green);color:#fff}
+.cat-block{margin-bottom:64px}
+.cat-block h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.cat-block .cat-sub{color:var(--ink-soft);font-size:14.5px;margin-bottom:28px}
+.dish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;position:relative}
+.dish:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(28,46,29,.11)}
+.dish .ph{aspect-ratio:16/10;background:var(--cream-2);overflow:hidden;position:relative}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.dish:hover .ph img{transform:scale(1.045)}
+.badge{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:100px;z-index:2}
+.badge.deal{background:#B4552D}
+.dish-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.dish-body h3{font-family:var(--serif);font-size:18.5px;font-weight:600;line-height:1.25}
+.dish-meta{display:flex;align-items:center;gap:10px;margin-top:10px}
+.dish-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px}
+.old-price{font-size:13.5px;color:var(--ink-soft);text-decoration:line-through;font-weight:600;margin-right:6px}
+.dish .order-link{font-size:13px;font-weight:800;color:var(--green);letter-spacing:.02em}
+.dish .order-link:hover{color:var(--green-deep)}
+.menu-cta{background:var(--ink);color:var(--cream);border-radius:32px;padding:64px 48px;text-align:center;margin:20px 0 80px}
+.menu-cta h2{color:#fff;margin-bottom:12px}
+.menu-cta p{color:rgba(248,245,237,.72);margin-bottom:32px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:920px){
+  .sig-grid,.order-strip,.val-grid,.dish-grid{grid-template-columns:repeat(2,1fr)}
+  .info-grid{grid-template-columns:1fr;gap:44px}
+}
+@media(max-width:640px){
+  .nav-links{position:fixed;top:72px;left:0;right:0;background:var(--cream);flex-direction:column;padding:28px 24px;gap:22px;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .3s;align-items:flex-start}
+  .nav-links.open{transform:none}
+  .menu-toggle{display:block}
+  .sig-grid,.order-strip,.val-grid,.dish-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .hero{padding:130px 0 70px}
+  .hero-meta{gap:28px}
+  .values,.menu-cta{border-radius:24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="#/" class="brand" data-nav="home">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M24 4C15 6 9 14 9 22c0 9 7 15 13 16.5V44h4v-5.5C32 37 39 31 39 22c0-3-1-6-2.5-8.5L33 17l-2-5 3.5-3C31.5 6 28 4.5 24 4z" fill="#2E7D32"/><path d="M24 10v24M24 18c-3-2-6-2-8-1M24 25c3.5-2.5 7-2.5 9-1.5" stroke="#7CB342" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+      Green Bite
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/menu" data-nav="menu">Menu</a>
+      <a href="#/#about" data-nav="about">About</a>
+      <a href="#/#visit" data-nav="visit">Contact</a>
+      <a class="btn btn-wolt btn-sm" href="https://wolt.com/az/aze/baku/restaurant/green-bite-khatai" target="_blank" rel="noopener">Wolt</a>
+      <a class="btn btn-green btn-sm" style="background:#34D186;box-shadow:0 6px 18px rgba(52,209,134,.3)" href="https://food.bolt.eu/en-US/335-baku/p/165722-green-bite/" target="_blank" rel="noopener">Bolt Food</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<div class="page on" id="page-home">
+
+<header class="hero">
+  <svg class="hero-leaf" viewBox="0 0 48 48" fill="none"><path d="M24 4C15 6 9 14 9 22c0 9 7 15 13 16.5V44h4v-5.5C32 37 39 31 39 22c0-3-1-6-2.5-8.5L33 17l-2-5 3.5-3C31.5 6 28 4.5 24 4z" fill="#1C2E1D"/></svg>
+  <div class="wrap">
+    <div class="eyebrow">Healthy Kitchen · Baku</div>
+    <h1>Happiness is a <em>bite</em> away.</h1>
+    <p>Fresh, calorie-counted meals cooked daily at Azure Business Centre and delivered across Baku. Real food, honest macros, zero guilt.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-wolt" href="https://wolt.com/az/aze/baku/restaurant/green-bite-khatai" target="_blank" rel="noopener">Order on Wolt</a>
+      <a class="btn btn-green" style="background:#34D186;box-shadow:0 6px 18px rgba(52,209,134,.3)" href="https://food.bolt.eu/en-US/335-baku/p/165722-green-bite/" target="_blank" rel="noopener">Order on Bolt Food</a>
+      <a class="btn btn-ghost" href="#/menu" data-nav="menu">Explore the Menu</a>
+    </div>
+    <div class="hero-meta">
+      <div><strong>250–470</strong><span>kcal per dish</span></div>
+      <div><strong>35+</strong><span>fresh dishes</span></div>
+      <div><strong>Daily</strong><span>cooked from scratch</span></div>
+      <div><strong>Mon–Sat</strong><span>09:00 – 17:00</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="signature">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Signature plates</h2>
+      <p>Customer favourites — high in protein, light on calories, delivered warm to your desk.</p>
+    </div>
+    <div class="sig-grid" id="sigGrid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="values" style="padding:72px 56px">
+      <div class="sec-head rv">
+        <h2>Eating well,<br>made effortless</h2>
+        <p>Green Bite exists for people who care what goes on their plate but don't have time to cook it.</p>
+      </div>
+      <div class="val-grid">
+        <div class="val rv"><div class="num">01</div><h3>Macros on everything</h3><p>Every dish lists its calories, so hitting your goals never means guessing. Most plates sit between 250 and 470 kcal.</p></div>
+        <div class="val rv"><div class="num">02</div><h3>Cooked fresh, daily</h3><p>Grilled and oven-baked — never deep-fried. Olive oil dressings, low-sodium sauces, and vegetables that still taste like vegetables.</p></div>
+        <div class="val rv"><div class="num">03</div><h3>Built for the workday</h3><p>Based on the 1st floor of Azure Business Centre in Khatai, we deliver across Baku via Wolt and Bolt Food — right on lunchtime.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Order your way</h2>
+      <p>Three taps between you and a better lunch.</p>
+    </div>
+    <div class="order-strip">
+      <a class="order-card oc-wolt rv" href="https://wolt.com/az/aze/baku/restaurant/green-bite-khatai" target="_blank" rel="noopener">
+        <div class="ic">Wolt</div><h3>Wolt</h3><p>Full menu with live tracking, delivered anywhere in Baku.</p><span class="link">Order on Wolt</span>
+      </a>
+      <a class="order-card oc-bolt rv" href="https://food.bolt.eu/en-US/335-baku/p/165722-green-bite/" target="_blank" rel="noopener">
+        <div class="ic">Bolt<br>Food</div><h3>Bolt Food</h3><p>Prefer Bolt? Find the same fresh menu there too.</p><span class="link">Order on Bolt Food</span>
+      </a>
+      <a class="order-card oc-wa rv" href="https://wa.me/994105051022" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div><h3>WhatsApp</h3><p>Group order for the office, or a special request? Message us directly.</p><span class="link">Chat with us</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Find us</h2></div>
+    <div class="info-grid">
+      <div class="info-list rv">
+        <div class="info-row">
+          <div class="row-ic ri-pin"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></div>
+          <div class="val-t"><span class="rlbl">Address</span>Azure Business Centre, 1st floor<br>15 Nobel (8 Noyabr) Avenue, Khatai, Baku<br><a href="https://maps.google.com/?q=40.3729764,49.8343769" target="_blank" rel="noopener">Open in Google Maps</a></div>
+        </div>
+        <div class="info-row">
+          <div class="row-ic ri-phone"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <div class="val-t"><span class="rlbl">Phone</span><a href="tel:+994105051022">+994 10 505 10 22</a></div>
+        </div>
+        <div class="info-row">
+          <div class="row-ic ri-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+          <div class="val-t"><span class="rlbl">WhatsApp</span><a href="https://wa.me/994105051022" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+        </div>
+        <div class="info-row">
+          <div class="row-ic ri-ig"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div>
+          <div class="val-t"><span class="rlbl">Instagram</span><a href="https://www.instagram.com/greenbite.az/" target="_blank" rel="noopener">@greenbite.az</a></div>
+        </div>
+      </div>
+      <div class="rv">
+        <table class="hours">
+          <tr><td>Monday – Friday</td><td>09:00 – 17:00</td></tr>
+          <tr><td>Saturday</td><td>09:00 – 17:00</td></tr>
+          <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <p style="margin-top:22px;font-size:14px;color:var(--ink-soft)">Delivery hours follow kitchen hours. Order early — favourites sell out.</p>
+      </div>
+    </div>
+    <div class="map-embed rv">
+      <iframe src="https://maps.google.com/maps?q=40.3729764,49.8343769&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Green Bite location — Azure Business Centre, Baku"></iframe>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ================= MENU ================= -->
+<div class="page" id="page-menu">
+  <header class="menu-hero">
+    <div class="wrap">
+      <div class="eyebrow">Full Menu</div>
+      <h1>Fresh today, <em>every</em> day.</h1>
+      <p>Every dish is cooked to order with its calories counted. Prices match our Wolt menu — tap any dish to order it.</p>
+    </div>
+  </header>
+  <div class="tabs"><div class="tabs-in" id="tabs"></div></div>
+  <div class="wrap" id="menuList"></div>
+  <div class="wrap">
+    <div class="menu-cta rv">
+      <h2>Hungry yet?</h2>
+      <p>Delivery across Baku, Monday to Saturday, 09:00 – 17:00.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-wolt" href="https://wolt.com/az/aze/baku/restaurant/green-bite-khatai" target="_blank" rel="noopener">Order on Wolt</a>
+        <a class="btn" style="border:1.5px solid rgba(248,245,237,.4);color:var(--cream)" href="https://food.bolt.eu/en-US/335-baku/p/165722-green-bite/" target="_blank" rel="noopener">Order on Bolt Food</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fab-stack">
+  <a class="fab fab-ig" href="https://www.instagram.com/greenbite.az/" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    <span class="fab-lbl">Instagram</span>
+  </a>
+  <a class="fab fab-wa" href="https://wa.me/994105051022" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="fab-lbl">WhatsApp</span>
+  </a>
+</div>
+
+<footer>
+  <div class="wrap foot-in">
+    <a href="#/" class="brand" data-nav="home">
+      <svg viewBox="0 0 48 48" fill="none" style="width:24px;height:24px"><path d="M24 4C15 6 9 14 9 22c0 9 7 15 13 16.5V44h4v-5.5C32 37 39 31 39 22c0-3-1-6-2.5-8.5L33 17l-2-5 3.5-3C31.5 6 28 4.5 24 4z" fill="#2E7D32"/></svg>
+      Green Bite
+    </a>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/greenbite.az/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wolt.com/az/aze/baku/restaurant/green-bite-khatai" target="_blank" rel="noopener">Wolt</a>
+      <a href="https://food.bolt.eu/en-US/335-baku/p/165722-green-bite/" target="_blank" rel="noopener">Bolt Food</a>
+      <a href="https://wa.me/994105051022" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div>© 2026 Green Bite · Baku, Azerbaijan</div>
+  </div>
+</footer>
+
+<script>
+const WOLT = "https://wolt.com/az/aze/baku/restaurant/green-bite-khatai";
+const BOLT = "https://food.bolt.eu/en-US/335-baku/p/165722-green-bite/";
+const IMG = id => "https://imageproxy.wolt.com/assets/" + id;
+
+const MENU = [
+ {cat:"Deals", sub:"Combos that save you a few manats.", items:[
+  {n:"Caesar Roll Combo", p:11.90, old:14.80, img:"6a34f90cd83d569f912459af", deal:1},
+  {n:"Caesar Salad Combo", p:13.90, old:16.80, img:"6a34f8201cb0d18b2765a1a4", deal:1},
+  {n:"Chicken Teriyaki + Drink", p:11.90, old:14.90, img:"6a280ad57de32cf3fb46ce00", deal:1},
+  {n:"Pesto Pasta Combo", p:14.90, old:18.80, img:"6a51f39a13b9d669673fb2e6", deal:1},
+ ]},
+ {cat:"Main Dishes", sub:"Grilled and oven-baked, never fried.", items:[
+  {n:"Teriyaki Chicken", p:11.90, img:"6a54b71313b9d669673ff51e", pop:1},
+  {n:"Chicken Steak with Vegetables", p:12.50, kcal:280, img:"68d43a27b79b92e0a853ed2b"},
+  {n:"Chicken Stroganoff", p:11.90, kcal:300, img:"699c1dbd3eb3341f036edb34", pop:1},
+  {n:"Asian Chicken with Vegetables", p:11.90, kcal:300, img:"6a4e462dbdc6453ef883455b"},
+  {n:"Chicken with Demi-Glace Sauce", p:12.90, kcal:260, img:"696e51fe6d56bba1a43ad02a"},
+  {n:"Chicken Curry", p:12.50, kcal:290, img:"68d43a5066c47a763c3d5e2a"},
+  {n:"Chicken Cutlets", p:10.90, kcal:250, img:"68d4385866c47a763c3d5e15"},
+  {n:"Chicken Roll with Spinach", p:13.90, kcal:250, img:"69958138b353386403c25032"},
+  {n:"Chicken Skewers with Mix Salad", p:10.90, kcal:320, img:"68d439e7e1d96d900932eab3"},
+  {n:"Lemon Chicken with Rice", p:13.50, kcal:300, img:"6a280acb7de32cf3fb46cdfc", nw:1},
+ ]},
+ {cat:"Rolls & Sandwiches", sub:"Rye lavash wraps, packed with protein.", items:[
+  {n:"Caesar Roll", p:9.90, kcal:260, img:"6a4d00e93f8fcc0ffc18aa49"},
+  {n:"Pesto Roll", p:10.90, kcal:300, img:"6a4d00de3f8fcc0ffc18aa47"},
+  {n:"Shrimp Roll", p:12.90, kcal:280, img:"6a4d00e23f8fcc0ffc18aa48"},
+ ]},
+ {cat:"Pasta", sub:"Comfort food with the numbers on the label.", items:[
+  {n:"Pasta Pesto", p:12.90, kcal:450, img:"6a5200c869da161c0fd8f3a6"},
+  {n:"Pasta Alfredo", p:12.90, kcal:470, img:"6a5200e469da161c0fd8f3a7", pop:1},
+  {n:"Pasta Rosé", p:12.90, kcal:440, img:"699c1ada3eb3341f036ed986"},
+ ]},
+ {cat:"Salads", sub:"Crunchy, colourful and anything but boring.", items:[
+  {n:"Chicken Caesar Salad", p:12.90, img:"6a514d1b69da161c0fd8ee2c", pop:1},
+  {n:"Pesto Chicken Salad", p:12.90, img:"6a4e45bbbdc6453ef8834349"},
+  {n:"Mediterranean Salad", p:11.90, img:"6a4d7356bdc6453ef8830363"},
+  {n:"Broccoli Quinoa Salad", p:11.90, img:"6a4e4618bdc6453ef8834556"},
+  {n:"Greek Protein Salad", p:12.90, img:"6a4e45c6bdc6453ef8834350"},
+  {n:"Quinoa Salad", p:10.90, img:"6a4e4653bdc6453ef883456b"},
+  {n:"Shrimp Caesar Salad", p:13.90, kcal:290, img:"68d43cfeb79b92e0a853edf6"},
+ ]},
+ {cat:"Soups", sub:"Light starters, made from scratch.", items:[
+  {n:"Mushroom Soup", p:6.90, kcal:220, img:"699c223cea4a83292eee955f"},
+  {n:"Lentil Soup", p:6.90, kcal:200, img:"68d43ef5e1d96d900932eb13"},
+  {n:"Tomato Soup", p:6.90, kcal:150, img:"68d43f5366c47a763c3d5e7b"},
+ ]},
+ {cat:"Breakfast", sub:"Start the day the light way.", items:[
+  {n:"Cheese Omelette", p:9.90, kcal:220, img:"68d43f95e1d96d900932eb6c"},
+  {n:"Frittata Omelette", p:9.90, kcal:150, img:"68d44024b79b92e0a853ee59"},
+ ]},
+ {cat:"Garnish", sub:"Sides to round out your plate.", items:[
+  {n:"Buckwheat with Vegetables", p:5.90, img:"697b5ff6f6ee27217dc10b97"},
+  {n:"Rice with Vegetables", p:5.90, img:"697b5fcd02a3535408344cad"},
+  {n:"Bulgur with Vegetables", p:5.90, img:"697b603872674ce89f7a98ce"},
+ ]},
+ {cat:"Drinks", sub:"", items:[
+  {n:"Coca-Cola Zero 330ml", p:4.90, img:"69bd3c37f330d33c5825278a"},
+ ]},
+];
+
+const fmt = p => "₼" + p.toFixed(2);
+
+function dishCard(d){
+  const badge = d.deal ? '<span class="badge deal">Deal</span>' : d.nw ? '<span class="badge" style="background:var(--green)">New</span>' : d.pop ? '<span class="badge">Popular</span>' : '';
+  return `<article class="dish rv">
+    <div class="ph">${badge}<img src="${IMG(d.img)}" alt="${d.n}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+    <div class="dish-body">
+      <h3>${d.n}</h3>
+      <div class="dish-meta">${d.kcal ? `<span class="kcal">≈${d.kcal} kcal</span>` : ''}</div>
+      <div class="dish-foot">
+        <div>${d.old ? `<span class="old-price">${fmt(d.old)}</span>` : ''}<span class="price">${fmt(d.p)}</span></div>
+        <span style="display:flex;gap:12px"><a class="order-link" style="color:#0091C2" href="${WOLT}" target="_blank" rel="noopener">Wolt →</a><a class="order-link" style="color:#1FA968" href="${BOLT}" target="_blank" rel="noopener">Bolt →</a></span>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* Build menu page */
+const menuList = document.getElementById('menuList');
+const tabs = document.getElementById('tabs');
+const slug = s => s.toLowerCase().replace(/[^a-z]+/g,'-');
+menuList.innerHTML = MENU.map(c => `
+  <div class="cat-block" id="cat-${slug(c.cat)}">
+    <h2>${c.cat}</h2>
+    ${c.sub ? `<p class="cat-sub">${c.sub}</p>` : ''}
+    <div class="dish-grid">${c.items.map(dishCard).join('')}</div>
+  </div>`).join('');
+tabs.innerHTML = MENU.map((c,i)=>`<button class="tab${i===0?' on':''}" data-t="cat-${slug(c.cat)}">${c.cat}</button>`).join('');
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if(!b) return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  b.classList.add('on');
+  const el = document.getElementById(b.dataset.t);
+  const y = el.getBoundingClientRect().top + window.scrollY - 150;
+  window.scrollTo({top:y, behavior:'smooth'});
+});
+
+/* Signature picks on home */
+const sigs = [
+  {n:"Teriyaki Chicken", d:"Glazed chicken in a low-sodium teriyaki, our best-seller.", p:11.90, img:"6a54b71313b9d669673ff51e"},
+  {n:"Chicken Caesar Salad", d:"Oven-baked fillet, crisp romaine and a lighter Caesar dressing.", p:12.90, img:"6a514d1b69da161c0fd8ee2c"},
+  {n:"Pasta Alfredo", d:"Silky, creamy and still only ≈470 kcal on the plate.", p:12.90, kcal:470, img:"6a5200e469da161c0fd8f3a7"},
+];
+document.getElementById('sigGrid').innerHTML = sigs.map(s=>`
+  <a class="sig-card rv" href="#/menu" data-nav="menu">
+    <div class="ph"><img src="${IMG(s.img)}" alt="${s.n}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+    <div class="sig-body">
+      <h3>${s.n}</h3><p>${s.d}</p>
+      <div class="sig-foot"><span class="price">${fmt(s.p)}</span>${s.kcal?`<span class="kcal">≈${s.kcal} kcal</span>`:''}</div>
+    </div>
+  </a>`).join('');
+
+/* Router */
+function route(){
+  const h = location.hash;
+  const isMenu = h.startsWith('#/menu');
+  document.getElementById('page-home').classList.toggle('on', !isMenu);
+  document.getElementById('page-menu').classList.toggle('on', isMenu);
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll(isMenu ? '[data-nav="menu"]' : '[data-nav="home"]').forEach(a=>{ if(a.classList.contains('btn')) return; a.classList.add('active'); });
+  if(h.includes('#about') || h.includes('#visit')){
+    const id = h.includes('about') ? 'about' : 'visit';
+    setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:'smooth'}), 40);
+  } else {
+    window.scrollTo(0,0);
+  }
+  document.getElementById('navLinks').classList.remove('open');
+  observeAll();
+}
+window.addEventListener('hashchange', route);
+
+/* Mobile nav */
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+
+/* Scroll reveal */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.08});
+function observeAll(){ document.querySelectorAll('.page.on .rv:not(.in)').forEach(el=>io.observe(el)); }
+route();
+</script>
+</body>
+</html>
